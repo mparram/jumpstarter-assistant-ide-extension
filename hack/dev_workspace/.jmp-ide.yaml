@@ -1,0 +1,30 @@
+base:
+  cli:
+    dir: ~/.local/jumpstarter
+
+# TODO:API configuration
+api:
+  url: "https://api.example.com"
+  token: "${API_TOKEN}"
+  timeout: 30000
+
+registries:
+  # List of oci registries to connect
+  - registry: quay.io
+    organization: jumpstarter-dev
+  # Can specify a specific image
+  - registry: quay.io
+    organization: mparrade
+    image: secondary-scheduler-plugins 
+  - registry: quay.io
+    organization: bzlotnik
+    image: ridesx-image
+
+commands:
+  - id: leases
+    label: "Get leases"
+    description: "Get leases"
+    command: "get"
+    args:
+      - "leases"
+      - "-ojson"

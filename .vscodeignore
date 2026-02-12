@@ -1,0 +1,11 @@
+node_modules/**
+webview/node_modules/**
+webview/src/**
+webview/tsconfig.json
+webview/vite.config.ts
+webview/package.json
+webview/index.html
+src/**
+*.tsbuildinfo
+.vscode/**
+.DS_Store

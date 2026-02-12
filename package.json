@@ -1,0 +1,60 @@
+{
+  "name": "jumpstarter-assistant",
+  "displayName": "Jumpstarter Assistant Extension",
+  "description": "IDE extension to integrate Jumpstarter and components from its ecosystem (CLI, OCI registries, observability, ...)",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "jumpstarter.openPanel",
+        "title": "Jumpstarter: Open assistant panel",
+        "category": "Jumpstarter"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "jumpstarter",
+          "title": "Jumpstarter",
+          "icon": "$(server)"
+        }
+      ]
+    },
+    "views": {
+      "jumpstarter": [
+        {
+          "id": "jumpstarterSidebar",
+          "name": "Quick Actions",
+          "type": "webview",
+          "when": "true"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "install-build": "npm install && cd webview && npm install && cd ../webview-sidebar && npm install && cd .. && npm run build",
+    "build": "npm run compile && npm run build:webview:all",
+    "vscode:prepublish": "npm run compile && npm run build:webview:all",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "build:webview": "cd webview && npm run build",
+    "build:webview:sidebar": "cd webview-sidebar && npm run build",
+    "build:webview:all": "npm run build:webview && npm run build:webview:sidebar"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.5",
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.75.0",
+    "typescript": "^5.6.0"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  }
+}

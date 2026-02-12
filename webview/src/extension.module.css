@@ -1,0 +1,40 @@
+.header {
+    position: sticky;
+    top: 0;
+    background-color: var(--mantine-color-body);
+    transition: box-shadow 150ms ease;
+  
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-bottom: 1px solid light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-3));
+    }
+  }
+  
+  .scrolled {
+    box-shadow: var(--mantine-shadow-sm);
+  }
+
+  .nameColumn {
+    white-space: nowrap;
+    min-width: 200px;
+  }
+
+  .menuButton {
+    aspect-ratio: 1;
+    min-height: 90px;
+    border-radius: 8px;
+    padding: 12px 8px !important;
+    height: auto !important;
+  }
+  
+  .menuButton > * {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+  }

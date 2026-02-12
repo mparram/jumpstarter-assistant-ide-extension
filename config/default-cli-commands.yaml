@@ -1,0 +1,17 @@
+commands:
+  - id: exporters_with_leases
+    label: "Get exporter (with leases)"
+    description: "Get exporter resources including leases"
+    command: "get"
+    args:
+      - "exporters"
+      - "--with"
+      - "leases"
+      - "-ojson"
+    output:
+      - key: labels
+        type: labels
+      - key: lease
+        rename: leased by
+        type: child
+        child: client

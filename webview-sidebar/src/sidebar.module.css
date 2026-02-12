@@ -1,0 +1,50 @@
+.container {
+  width: 100%;
+  padding: 4px;
+  box-sizing: border-box;
+}
+
+.button {
+  width: 100%;
+  min-height: 32px;
+  padding: 4px 8px !important;
+  font-size: 11px;
+}
+
+.buttonContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+}
+
+.icon {
+  font-size: 16px;
+}
+
+.text {
+  font-size: 10px;
+  line-height: 1.2;
+  text-align: center;
+  word-break: break-word;
+}
+
+.section {
+  margin-bottom: 8px;
+}
+
+.sectionTitle {
+  font-size: 10px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  padding: 0 4px;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.divider {
+  margin: 8px 0;
+  border-top: 1px solid var(--vscode-panel-border);
+}
+

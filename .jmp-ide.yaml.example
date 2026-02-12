@@ -1,0 +1,32 @@
+# Example configuration for Jumpstarter IDE
+# Copy this file to .jmp-ide.yaml at the root of your project and fill in the values
+
+base:
+  cli:
+    dir: ~/.local/jumpstarter
+
+#TODO: api integration
+#api:
+#  # Base URL of your API
+#  url: "https://api.example.com"
+#  
+#  # Authentication token (you can use environment variables)
+#  token: "${API_TOKEN}"
+#  
+#  # Timeout in milliseconds (optional, default 30000)
+#  timeout: 30000
+#
+registries:
+  # List of oci registries to connect
+  - registry: quay.io
+    organization: jumpstarter-dev
+
+
+commands:
+  - id: leases
+    label: "Get leases"
+    description: "Get leases"
+    command: "get"
+    args:
+      - "leases"
+      - "-ojson"
